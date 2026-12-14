@@ -2,14 +2,14 @@
   "versionCode": 37,
   "versionName": "0.48.0-native",
   "tag": "v0.48.0",
-  "publishedAt": "2026-12-14T03:53:36Z",
-  "sizeBytes": 2733474,
+  "publishedAt": "2026-12-14T04:07:12Z",
+  "sizeBytes": 2733626,
   "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.48.0/dingpanxia-android-v0.48.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "5dd757b56eda6402f8b351803665a8898439a735de42d16213b717373e2cad40",
+  "sha256": "16fe8f9dc3ec211991937f43b668d7fca0eac19bac4c825d811e2c3b8c4612ca",
   "minVersionCode": 1,
   "changelog": [
-    "fix(ci): avoid secrets reference in workflow step if conditions",
-    "feat: add in-app auto-update and public release sync (v0.48.0)"
+    "fix(update): add multi-source manifest fallback and remove download callTimeout",
+    "chore: add local publish-release.sh script and ignore dist/"
   ]
 }
