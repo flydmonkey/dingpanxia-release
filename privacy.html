@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>隐私与权限说明 — 盯盘匣</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080F16'/%3E%3Cpath fill='none' stroke='%2343D9ED' stroke-width='2.1' stroke-linejoin='round' d='M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8'/%3E%3Cpath fill='none' stroke='%2325CC91' stroke-width='2.1' stroke-linejoin='round' d='M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --blue: #0866d9;
+      --ink: #101828;
+      --muted: #596579;
+      --line: #e2e8f0;
+      --surface: #f6f8fb;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.75;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+    }
+    .wrap {
+      width: min(52rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+    .nav {
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .nav .back { color: var(--blue); font-size: 0.88rem; }
+    main { padding: 3.5rem 0 5rem; }
+    h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+    .date { color: var(--muted); font-size: 0.86rem; margin-bottom: 2.5rem; }
+    h2 { font-size: 1.2rem; margin: 2.2rem 0 0.7rem; }
+    p, li { color: #344054; font-size: 0.95rem; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.45rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    code {
+      background: #eef2f6;
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="./">盯盘匣 Dingpanxia</a>
+      <a class="back" href="./">← 返回官网首页</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>隐私与权限说明</h1>
+    <div class="date">最后更新：2026-12-14</div>
+
+    <div class="card">
+      <strong>一句话总结：</strong>盯盘匣是一款纯单机运行的 Android 原生应用，<strong>无账号体系、无自建业务服务器、不收集也不上传任何个人数据</strong>。
+    </div>
+
+    <h2>1. 数据存储在哪里</h2>
+    <p>你的自选品种、价格/K 线提醒规则、模拟交易记录、持仓成本、交易日志及应用偏好设置，全部存储在你手机的 App 私有 SQLite 数据库目录（<code>filesDir/dingpanxia_data/dingpanxia.sqlite</code>）中。你可以随时在设置页一键导出标准 JSON 备份或彻底卸载清除。</p>
+
+    <h2>2. 网络连接用途</h2>
+    <ul>
+      <li><strong>公开行情与宏观数据直连</strong>：应用直接向币安、新浪财经、美国财政部、Alternative.me、PANews/链捕手等公开数据源发起请求，不经过任何开发者中转服务器。</li>
+      <li><strong>可选 AI 复盘</strong>：仅当你主动配置自己的 AI API Key 并发起分析请求时，应用才会将你当前选择的上下文直接发送至你配置的模型接口。</li>
+      <li><strong>应用内检查更新</strong>：应用仅向 <code>flydmonkey.github.io/dingpanxia-release/latest.json</code> 拉取公开版本清单，用于比对版本号与校验下载包的 SHA-256 哈希，不上报设备标识或个人数据。</li>
+    </ul>
+
+    <h2>3. Android 权限用途说明</h2>
+    <ul>
+      <li><code>INTERNET / ACCESS_NETWORK_STATE</code>：直连公开行情源与检查新版本。</li>
+      <li><code>POST_NOTIFICATIONS / VIBRATE</code>：在本地提醒规则触发时弹出高优先级通知。</li>
+      <li><code>FOREGROUND_SERVICE / WAKE_LOCK / RECEIVE_BOOT_COMPLETED</code>：可选开启后台保活守护，在锁屏或重启后继续按设定频率本地评估价格与收盘提醒。</li>
+      <li><code>SYSTEM_ALERT_WINDOW</code>：仅当你主动开启「悬浮行情条」时用于绘制屏幕悬浮窗。</li>
+      <li><code>REQUEST_INSTALL_PACKAGES</code>：仅当你主动点击「立即升级」并完成 APK 下载与 SHA-256 校验后，用于调起系统安装器完成覆盖更新。</li>
+    </ul>
+
+    <h2>4. 免责声明</h2>
+    <p>盯盘匣展示的所有行情、指标、快讯、模拟策略与提醒结果均来源于第三方公开接口或本地计算，仅供信息展示与个人复盘参考，不构成任何投资建议。市场有风险，决策请独立判断。</p>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 盯盘匣 Dingpanxia · 纯单机 Android 原生盯盘终端</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>盯盘匣 — 纯单机全原生 Android 全市场盯盘终端</title>
+  <meta name="description" content="一款轻量、私密、全原生的 Android 全市场盯盘工具。直连加密、A/港股、指数、外汇与美债行情，内置原生 Canvas K 线、本地提醒与策略模拟托管，无需账号，零外部服务器。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="盯盘匣 — 纯单机全原生 Android 全市场盯盘终端" />
+  <meta property="og:description" content="看清全市场，把数据留在本地。100% Kotlin + Jetpack Compose 原生架构，零外部服务器，内置 Canvas K 线、本地提醒与策略模拟托管。" />
+  <meta property="og:url" content="https://flydmonkey.github.io/dingpanxia-release/" />
+  <meta property="og:image" content="https://flydmonkey.github.io/dingpanxia-release/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080F16'/%3E%3Cpath fill='none' stroke='%2343D9ED' stroke-width='2.1' stroke-linejoin='round' d='M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8'/%3E%3Cpath fill='none' stroke='%2325CC91' stroke-width='2.1' stroke-linejoin='round' d='M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --blue: #0866d9;
+      --deep: #074ca8;
+      --ink: #101828;
+      --muted: #596579;
+      --line: #e2e8f0;
+      --surface: #f6f8fb;
+      --violet: #7657e8;
+      --green: #16804a;
+      --cyan: #43d9ed;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --page: 74rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .wrap { width: min(var(--page), calc(100% - 3rem)); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-shell {
+      height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 2.05rem;
+      height: 2.05rem;
+      border-radius: 0.58rem;
+      background: #080f16;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(8, 15, 22, 0.16);
+    }
+
+    .nav { display: flex; gap: 2rem; }
+    .nav a, .ver-link {
+      color: #475467;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .nav a:hover, .ver-link:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 1.15rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      border-radius: 0.7rem;
+      padding: 0.8rem 1.2rem;
+      text-decoration: none;
+      font-weight: 700;
+      line-height: 1.2;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-small { padding: 0.62rem 1rem; background: var(--ink); color: #fff; font-size: 0.86rem; }
+    .button-primary { padding: 0.98rem 1.4rem; background: var(--blue); color: #fff; box-shadow: 0 12px 28px rgba(8, 102, 217, 0.24); }
+    .button-primary:hover { background: var(--deep); }
+    .button-secondary { padding: 0.98rem 1.4rem; background: #fff; border: 1px solid #cfd7e3; color: var(--ink); }
+    .button-secondary:hover { border-color: #98a9c0; }
+
+    /* Hero */
+    .hero {
+      overflow: hidden;
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 90%);
+      padding: 4.5rem 0 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+      color: var(--deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .platform span {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 0.3rem rgba(8, 102, 217, 0.12);
+    }
+
+    .hero h1 {
+      margin-bottom: 1.35rem;
+      font-size: clamp(2.8rem, 4.5vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .hero h1 span { display: block; }
+
+    .hero-lead {
+      max-width: 34rem;
+      margin-bottom: 1.9rem;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .release-note { margin: 1rem 0 0; color: #667085; font-size: 0.82rem; }
+
+    /* Product Stage */
+    .product-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .stage-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      width: 30rem;
+      height: 30rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(72, 155, 255, 0.24), rgba(72, 155, 255, 0) 68%);
+      pointer-events: none;
+    }
+
+    .hero-phones {
+      position: relative;
+      width: 100%;
+      max-width: 28rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem 0 0.25rem;
+    }
+
+    .hero-phone-main {
+      position: relative;
+      z-index: 3;
+      width: 15.2rem;
+      padding: 0.48rem;
+      background: linear-gradient(155deg, #1f2d3c 0%, #0b131b 50%, #172430 100%);
+      border-radius: 2.1rem;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      box-shadow: 0 30px 68px rgba(24, 48, 86, 0.28);
+      cursor: zoom-in;
+      transition: transform 0.22s ease;
+      transform: translateX(-1.8rem);
+    }
+    .hero-phone-main:hover { transform: translateX(-1.8rem) translateY(-3px); }
+
+    .hero-phone-side {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 0.75rem;
+      z-index: 2;
+      width: 12.2rem;
+      padding: 0.42rem;
+      background: linear-gradient(155deg, #1d2b39 0%, #0b131b 55%, #16222e 100%);
+      border-radius: 1.85rem;
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 22px 48px rgba(24, 48, 86, 0.2);
+      transform: rotate(3.5deg);
+      opacity: 0.92;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .hero-phone-side:hover { opacity: 1; transform: rotate(2deg) translateY(-4px); }
+
+    .hero-phone-main img, .hero-phone-side img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 540 / 1169;
+      border-radius: 1.65rem;
+      object-fit: cover;
+      background: #080f16;
+      transition: opacity 0.18s ease;
+    }
+    .hero-phone-side img { border-radius: 1.45rem; }
+    .hero-phone-main img.is-changing { opacity: 0.18; }
+
+    .stage-controls {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .demo-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.32rem;
+      background: #fff;
+      border: 1px solid #dce4ef;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(16, 24, 40, 0.08);
+    }
+
+    .demo-tabs button {
+      padding: 0.46rem 0.9rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #667085;
+      cursor: pointer;
+      font: 700 0.78rem/1 var(--font);
+      transition: background 0.15s, color 0.15s;
+    }
+    .demo-tabs button:hover { background: #f2f5f9; color: var(--ink); }
+    .demo-tabs button.active { background: #e8f2ff; color: var(--blue); }
+
+    .skin-toggle {
+      display: inline-flex;
+      padding: 0.3rem;
+      background: #fff;
+      border: 1px solid #dce4ef;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(16, 24, 40, 0.08);
+    }
+
+    .skin-toggle button {
+      border: 0;
+      background: transparent;
+      color: #667085;
+      font: 700 0.76rem/1 var(--font);
+      padding: 0.46rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .skin-toggle button.active { background: var(--ink); color: #fff; }
+
+    .privacy-chip {
+      position: absolute;
+      right: 0.2rem;
+      top: 1.4rem;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 2.2rem 1fr;
+      column-gap: 0.65rem;
+      align-items: center;
+      padding: 0.72rem 0.95rem;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid #dce4ef;
+      border-radius: 0.85rem;
+      box-shadow: 0 14px 30px rgba(16, 24, 40, 0.12);
+    }
+
+    .privacy-chip .shield {
+      grid-row: 1 / 3;
+      width: 2.2rem;
+      height: 2.2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.6rem;
+      background: #e9f7ef;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .privacy-chip strong { font-size: 0.82rem; line-height: 1.2; }
+    .privacy-chip small { color: #6d788b; font-size: 0.72rem; }
+
+    .trust-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-top: 3rem;
+      padding: 1.3rem 0;
+      border-top: 1px solid var(--line);
+      color: #667085;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .trust-row span::before { content: "✓"; margin-right: 0.45rem; color: var(--blue); font-weight: 800; }
+
+    /* Sections */
+    .section { padding: 6rem 0; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 4rem;
+      margin-bottom: 2.8rem;
+    }
+    .section-heading .kicker { grid-column: 1 / -1; }
+    .kicker {
+      margin-bottom: 0.85rem;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .section-heading h2, .ai-copy h2, .privacy-copy h2, .split-heading h2, .download-card h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.15rem, 3.6vw, 3.3rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .section-heading > p:last-child, .split-heading > p {
+      align-self: end;
+      max-width: 32rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Bento Grid */
+    .capability-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .feature { padding: 2rem; background: var(--surface); border: 1px solid #edf0f5; border-radius: 1.25rem; }
+    .feature-wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 2.8rem;
+      align-items: center;
+      padding-block: 2.4rem;
+    }
+
+    .icon-tile {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.8rem;
+      background: #e9f3ff;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .icon-tile.green { background: #e8f8ef; color: var(--green); }
+    .icon-tile.violet { background: #eeeafd; color: var(--violet); }
+    .feature h3 { margin: 1.2rem 0 0.6rem; font-size: 1.38rem; line-height: 1.3; }
+    .feature p { max-width: 34rem; margin-bottom: 0; color: var(--muted); font-size: 0.95rem; }
+    .feature ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.35rem;
+      padding: 0;
+      margin: 1.35rem 0 0;
+      list-style: none;
+      color: #475467;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .feature li::before { content: "✓"; margin-right: 0.45rem; color: var(--blue); font-weight: 800; }
+
+    .mode-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+      padding: 0.9rem;
+      border: 1px solid #dde3ec;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 22px 45px rgba(33, 63, 102, 0.11);
+    }
+    .mode-strip button {
+      border: 0;
+      background: transparent;
+      min-height: 5.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 0.7rem;
+      color: #687386;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mode-strip button:hover { background: #f3f6fb; color: var(--ink); }
+    .mode-strip button.active { background: var(--blue); color: #fff; }
+    .mode-strip b { font-size: 0.76rem; font-family: var(--font); }
+
+    /* Local Engine */
+    .engine-section { overflow: hidden; background: #eef5ff; }
+    .engine-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 4.5rem; align-items: center; }
+    .ai-copy > p:not(.kicker, .ai-note) { max-width: 34rem; color: var(--muted); margin-top: 1.1rem; }
+    .ai-copy code { padding: 0.12rem 0.38rem; border-radius: 0.3rem; background: #dbeaff; color: #0751ae; font: 600 0.86em/1.4 var(--mono); }
+    .ai-note { max-width: 34rem; color: #667085; font-size: 0.82rem; margin-top: 1.25rem; }
+
+    .ai-demo {
+      position: relative;
+      padding: 1.25rem;
+      border: 1px solid #cbdcf2;
+      border-radius: 1.35rem;
+      background: #fff;
+      box-shadow: 0 30px 70px rgba(25, 71, 132, 0.13);
+    }
+    .prompt-card {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 0.85rem;
+      background: #0e1a2c;
+      color: #fff;
+    }
+    .prompt-card span { padding: 0.35rem 0.55rem; border-radius: 0.5rem; background: var(--blue); font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+    .prompt-card p { margin: 0; font-weight: 600; font-size: 0.92rem; }
+
+    .automation-track { display: grid; grid-template-columns: 1fr 1.2rem 1fr 1.2rem 1fr; align-items: center; padding: 1.15rem 0; }
+    .ai-step { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+    .ai-step small { width: 1.75rem; height: 1.75rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e8f2ff; color: var(--blue); font-weight: 800; }
+    .ai-step b { display: block; font-size: 0.76rem; }
+    .ai-step code { display: block; overflow: hidden; color: #667085; font: 500 0.68rem/1.4 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+    .track-line { height: 1px; background: #bfd0e5; }
+
+    .api-console { overflow: hidden; border-radius: 0.85rem; background: #0b1424; color: #dbe7f6; font-family: var(--mono); }
+    .console-title { display: flex; align-items: center; gap: 0.35rem; padding: 0.65rem 0.9rem; border-bottom: 1px solid #233249; }
+    .console-title span { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #52627a; }
+    .console-title b { margin-left: 0.35rem; color: #8fa0b8; font-size: 0.68rem; }
+    .console-line { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 0.7rem; padding: 0.65rem 0.9rem; border-bottom: 1px solid #1c2a3f; font-size: 0.72rem; }
+    .console-line i { color: #70aaff; font-style: normal; font-weight: 800; }
+    .console-line em { color: #62d59a; font-style: normal; }
+    .record-result { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.55rem; padding: 0.8rem 0.9rem; color: #fff; font: 600 0.76rem/1 var(--font); }
+    .record-result span { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #25cc91; box-shadow: 0 0 0 0.25rem rgba(37, 204, 145, 0.2); }
+    .record-result time { color: #9fb0c8; font-family: var(--mono); }
+
+    /* Dark Privacy */
+    .privacy-section { background: #0d1b31; color: #fff; }
+    .privacy-section .kicker { color: #79b7ff; }
+    .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
+    .privacy-copy > p:not(.kicker) { max-width: 34rem; color: #aebcd0; margin-top: 1.1rem; }
+    .checks { margin-top: 2.2rem; }
+    .checks > div { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid rgba(255, 255, 255, 0.13); }
+    .checks span { color: #aebcd0; font-size: 0.9rem; }
+
+    .privacy-visual {
+      position: relative;
+      min-height: 23rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 1.5rem;
+      background: radial-gradient(circle, rgba(26, 123, 255, 0.20), transparent 58%);
+    }
+    .device-box {
+      width: 78%;
+      padding: 1.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.22);
+    }
+    .device-box span, .device-box strong, .device-box small { display: block; }
+    .device-box span { margin-bottom: 1.1rem; color: #aebcd0; font-size: 0.84rem; }
+    .device-box strong { font-size: 1.2rem; }
+    .device-box small { margin-top: 0.7rem; color: #7fa9df; font-family: var(--mono); font-size: 0.76rem; word-break: break-all; }
+    .blocked-cloud {
+      position: absolute;
+      right: 1.3rem;
+      bottom: 1.3rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Real Screenshots Showcase */
+    .library-section { background: var(--surface); }
+    .split-heading { display: grid; grid-template-columns: 1fr 0.85fr; align-items: end; gap: 4rem; margin-bottom: 3rem; }
+    .real-showcase {
+      width: min(62rem, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 20rem 1fr;
+      gap: 2.8rem;
+      align-items: center;
+    }
+    .phone-frame-light {
+      background: #0d1620;
+      padding: 0.55rem;
+      border-radius: 2.2rem;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      box-shadow: 0 28px 64px rgba(24, 48, 86, 0.22);
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .phone-frame-light:hover { transform: translateY(-3px); }
+    .phone-frame-light img { width: 100%; border-radius: 1.7rem; transition: opacity 0.16s ease; }
+    .phone-frame-light img.is-changing { opacity: 0.2; }
+
+    .callout-list { display: grid; gap: 0.75rem; }
+    .callout-btn {
+      text-align: left;
+      width: 100%;
+      padding: 1.05rem 1.2rem;
+      border: 1px solid #dde4ec;
+      border-radius: 0.85rem;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: var(--font);
+    }
+    .callout-btn:hover { border-color: #aac6ed; transform: translateX(3px); }
+    .callout-btn.active { border-color: var(--blue); background: linear-gradient(135deg, #f3f8ff, #ffffff); box-shadow: 0 10px 26px rgba(8, 102, 217, 0.10); }
+    .callout-btn strong { display: flex; align-items: center; gap: 0.55rem; font-size: 0.96rem; margin-bottom: 0.2rem; }
+    .callout-btn strong i { font-style: normal; font-size: 0.74rem; color: var(--blue); background: #e8f2ff; padding: 0.15rem 0.45rem; border-radius: 0.35rem; font-family: var(--mono); }
+    .callout-btn span { display: block; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+
+    .workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+    .workflow > div { display: grid; grid-template-columns: 2.3rem 1fr; column-gap: 0.75rem; }
+    .workflow b { grid-row: 1 / 3; color: var(--blue); font-size: 0.85rem; font-family: var(--mono); }
+    .workflow strong { font-size: 0.98rem; }
+    .workflow span { color: var(--muted); font-size: 0.86rem; }
+
+    /* Download CTA Card */
+    .download-section { padding: 4.5rem 0 5.5rem; }
+    .download-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 3.5rem;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #0866d9, #064596);
+      color: #fff;
+      box-shadow: 0 28px 60px rgba(8, 102, 217, 0.25);
+    }
+    .download-card .kicker { color: #b8d8ff; }
+    .download-card p:not(.kicker) { max-width: 34rem; margin: 0.9rem 0 0; color: #d6e7ff; }
+
+    .dl-changelog {
+      list-style: none;
+      margin: 1.15rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: #e4f0ff;
+    }
+    .dl-changelog li { position: relative; padding-left: 1rem; }
+    .dl-changelog li::before { content: "•"; position: absolute; left: 0; color: #7cc4ff; font-weight: 800; }
+
+    .sha-strip {
+      margin-top: 1.25rem;
+      background: rgba(6, 24, 52, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 0.7rem;
+      padding: 0.62rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+    }
+    .sha-strip code { font-family: var(--mono); color: #d6e7ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sha-copy {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 0;
+      border-radius: 0.45rem;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sha-copy:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.85rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 1.1rem;
+      padding: 1.35rem;
+    }
+
+    .mirror-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background: rgba(6, 24, 52, 0.32);
+      padding: 0.3rem;
+      border-radius: 0.65rem;
+    }
+    .mirror-pills button {
+      border: 0;
+      background: transparent;
+      color: #c3dcfa;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.45rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+    }
+    .mirror-pills button.active { background: #fff; color: #074ca8; }
+
+    .button-white { background: #fff; color: #0751ae; padding: 0.95rem 1.3rem; font-size: 0.96rem; }
+    .button-white:hover { background: #f2f7ff; }
+
+    .qr-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(6, 24, 52, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.85rem;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .qr-box {
+      background: #fff;
+      padding: 5px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      line-height: 0;
+    }
+
+    .qr-box canvas {
+      width: 84px;
+      height: 84px;
+      image-rendering: pixelated;
+    }
+
+    .qr-info strong { display: block; font-size: 0.84rem; color: #fff; }
+    .qr-info span { display: block; font-size: 0.74rem; color: #c3dcfa; margin-top: 2px; line-height: 1.45; }
+
+    .download-meta { text-align: center; color: #c3dcfa; font-size: 0.78rem; }
+
+    /* Footer */
+    .site-footer { padding: 4rem 0 2rem; background: #0c1423; color: #a8b3c5; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4.5rem; }
+    .footer-brand { color: #fff; }
+    .footer-grid > div > p { max-width: 24rem; margin-top: 1rem; font-size: 0.88rem; }
+    .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .footer-links div { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-links strong { margin-bottom: 0.25rem; color: #fff; font-size: 0.85rem; }
+    .footer-links a { color: #a8b3c5; text-decoration: none; font-size: 0.84rem; }
+    .footer-links a:hover { color: #fff; }
+    .copyright {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 18, 30, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lightbox-img { max-height: 82vh; max-width: 90vw; border-radius: 22px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7); }
+    .lightbox-bar { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 0.88rem; }
+    .lightbox-close { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #101828;
+      color: #fff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.7rem;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 140;
+      box-shadow: 0 12px 28px rgba(16, 24, 40, 0.28);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .step-one, .step-two, .step-three { animation: skill-step 6s infinite; }
+      .step-two { animation-delay: 0.65s; }
+      .step-three { animation-delay: 1.3s; }
+      .console-line { animation: request-pass 6s infinite; }
+      .console-line:nth-child(3) { animation-delay: 0.55s; }
+      .console-line:nth-child(4) { animation-delay: 1.1s; }
+      .record-result span { animation: record-pulse 1.5s infinite; }
+      @keyframes skill-step { 0%, 8% { opacity: 0.4; transform: translateY(0.2rem); } 18%, 78% { opacity: 1; transform: none; } 92%, 100% { opacity: 0.4; } }
+      @keyframes request-pass { 0%, 12% { background: transparent; } 18%, 30% { background: #142844; } 42%, 100% { background: transparent; } }
+      @keyframes record-pulse { 50% { box-shadow: 0 0 0 0.45rem rgba(37, 204, 145, 0); } }
+    }
+
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .hero { padding-top: 3rem; }
+      .hero-grid, .engine-grid, .privacy-grid, .download-card, .footer-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+      .section-heading, .split-heading, .feature-wide, .capability-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .real-showcase { grid-template-columns: 1fr; }
+      .phone-frame-light { max-width: 19rem; margin: auto; }
+      .workflow { grid-template-columns: 1fr; }
+      .download-card { padding: 2.4rem 1.6rem; }
+      .hero-phone-main { transform: none; }
+      .hero-phone-main:hover { transform: translateY(-3px); }
+      .hero-phone-side { display: none; }
+      .privacy-chip { position: static; margin-top: 0.25rem; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--page), calc(100% - 1.5rem)); }
+      .site-header .button-small { display: none; }
+      .hero h1 { font-size: clamp(2.35rem, 11vw, 3rem); }
+      .section { padding: 4.2rem 0; }
+      .automation-track { grid-template-columns: 1fr; gap: 0.55rem; }
+      .track-line { width: 1px; height: 0.7rem; margin-left: 0.85rem; }
+      .mode-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; padding: 0.5rem; }
+      .mode-strip button { min-height: 4.8rem; font-size: 1.05rem; }
+      .checks > div { grid-template-columns: 1fr; gap: 0.2rem; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="none" stroke="#43D9ED" stroke-width="2.2" stroke-linejoin="round" d="M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8" />
+            <path fill="none" stroke="#25CC91" stroke-width="2.2" stroke-linejoin="round" d="M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5" />
+          </svg>
+        </span>
+        <span>盯盘匣</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#features">核心能力</a>
+        <a href="#engine">本地提醒</a>
+        <a href="#privacy">隐私架构</a>
+        <a href="#screenshots">真机实拍</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="ver-link mono" href="#download" id="navVer">v0.47.0</a>
+        <a class="button button-small" href="#download">免费下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="platform"><span></span> 专为 Android 8.0+ 打造 · 纯单机全原生</div>
+          <h1>
+            <span>看清全市场。</span>
+            <span>把数据留在本地。</span>
+          </h1>
+          <p class="hero-lead">
+            直连加密现货/永续、A 股/港股、全球指数、外汇与美债收益率。在一部轻量原生 App 里完成 K 线看盘、策略模拟与本地 7×24 提醒——无需账号，没有广告，也不经过任何中间服务器。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download">下载 Android APK <span>↓</span></a>
+            <a class="button button-secondary" href="#screenshots">查看真机实拍</a>
+          </div>
+          <p class="release-note mono" id="heroMetaNote">当前版本 v0.47.0-native (Build 36) · 12.4 MB · 零 .so 兼容全机型</p>
+        </div>
+
+        <div class="product-stage">
+          <div class="stage-glow"></div>
+          <div class="hero-phones">
+            <div class="hero-phone-main" id="stageViewport" title="点击放大查看真机高清原图">
+              <img id="heroDemoImg" src="./assets/light-market.webp" alt="盯盘匣真机主界面" fetchpriority="high" />
+            </div>
+            <div class="hero-phone-side" id="heroSidePhone" title="点击切换为主展示">
+              <img id="heroSideImg" src="./assets/light-home.webp" alt="盯盘匣真机辅界面" />
+            </div>
+            <div class="privacy-chip">
+              <span class="shield">✓</span>
+              <strong>纯单机本地优先</strong>
+              <small>零外部服务器 · 不上传数据</small>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="demo-tabs" role="tablist" aria-label="切换首屏真机演示">
+              <button class="active" type="button" data-shot="market">原生 K 线</button>
+              <button type="button" data-shot="home">市场概览</button>
+              <button type="button" data-shot="strategy">策略托管</button>
+              <button type="button" data-shot="alerts">提醒中心</button>
+            </div>
+            <div class="skin-toggle" role="group" aria-label="切换 App 皮肤预览">
+              <button class="active" type="button" data-skin="light">☀ 浅色</button>
+              <button type="button" data-skin="dark">☾ 深色</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap trust-row">
+        <span>无需注册登录</span>
+        <span>100% Compose 原生</span>
+        <span>零 .so 兼容全架构</span>
+        <span>7×24 本地保活提醒</span>
+        <span>应用内一键自动升级</span>
+      </div>
+    </section>
+
+    <!-- Bento Capabilities -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">从看盘到复盘</p>
+          <h2>全市场直连。<br>原生极速响应。</h2>
+          <p>去掉臃肿社区与信息流干扰，把多资产实时行情、专业图表指标与本地交易辅助工具收进一个干净的原生界面。</p>
+        </div>
+
+        <div class="capability-grid">
+          <article class="feature feature-wide">
+            <div>
+              <span class="icon-tile">◉</span>
+              <h3>一个盯盘匣，覆盖核心资产</h3>
+              <p>直连公开行情源，实时追踪加密现货/U 本位合约、A 股与港股、全球指数、外汇与美债收益率，同屏呈现恐惧贪婪、ETF 净流入、24h 爆仓与 BTC 周期。</p>
+              <ul>
+                <li>毫秒级直连拉取</li>
+                <li>桌面小组件 + 悬浮条</li>
+                <li>支持深浅双色主题</li>
+              </ul>
+            </div>
+            <div class="mode-strip" role="group" aria-label="支持资产类别">
+              <button class="active" type="button">₿<b>加密合约</b></button>
+              <button type="button">股<b>A股/港股</b></button>
+              <button type="button">指<b>全球指数</b></button>
+              <button type="button">汇<b>主要外汇</b></button>
+              <button type="button">债<b>美债宏观</b></button>
+            </div>
+          </article>
+
+          <article class="feature">
+            <span class="icon-tile green">∿</span>
+            <h3>零 WebView 原生 Canvas K 线</h3>
+            <p>100% Jetpack Compose 自研金融图表，丝滑拖拽与捏合缩放；同屏展示费率、多空比、OI 与 CVD，叠加 BOLL/SMA/VOL/MACD/RSI 及提醒价格虚线。</p>
+          </article>
+
+          <article class="feature">
+            <span class="icon-tile violet">⚡</span>
+            <h3>策略回测、模拟托管与 AI 复盘</h3>
+            <p>内置历史回测、自动模拟托管权益曲线、仓位计算器与交易日志，无需承担实盘风险即可验证交易思路，并可按需调用自配 AI 辅助复盘。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Alert Engine -->
+    <section class="section engine-section" id="engine">
+      <div class="wrap engine-grid">
+        <div class="ai-copy">
+          <p class="kicker">7×24 本地提醒引擎</p>
+          <h2>设好关键点位。<br>剩下的交给本机。</h2>
+          <p>
+            不止于简单价格上下穿，更支持 <code>1h / 4h / 1d</code> K 线收盘确认与放量倍数突破。由本机前台保活服务定时评估，触发即弹高优先级系统通知。
+          </p>
+          <p class="ai-note">所有评估完全在你的手机本地完成，不依赖任何第三方云推送通道，覆盖安装升级后自动恢复守护。</p>
+        </div>
+
+        <div class="ai-demo" aria-label="本地提醒引擎运行流程演示">
+          <div class="prompt-card">
+            <span>规则</span>
+            <p>“BTC/USDT 涨破 ≥ 50,830 · 4h 收盘 或 放量 1.5x 突破”</p>
+          </div>
+
+          <div class="automation-track">
+            <div class="ai-step step-one">
+              <small>1</small>
+              <div><b>直连拉取行情</b><code>WatchdogService</code></div>
+            </div>
+            <div class="track-line"></div>
+            <div class="ai-step step-two">
+              <small>2</small>
+              <div><b>本地评估规则</b><code>AlertEngine.eval()</code></div>
+            </div>
+            <div class="track-line"></div>
+            <div class="ai-step step-three">
+              <small>3</small>
+              <div><b>弹出强提醒</b><code>NotificationHelper</code></div>
+            </div>
+          </div>
+
+          <div class="api-console">
+            <div class="console-title"><span></span><span></span><span></span><b>Local Watchdog Engine</b></div>
+            <div class="console-line"><i>QUOTE</i><code>BTCUSDT 4h close check</code><em>OK</em></div>
+            <div class="console-line"><i>VOLUME</i><code>vol_ratio = 1.62x &gt;= 1.50x</code><em>MATCH</em></div>
+            <div class="console-line"><i>NOTIFY</i><code>HIGH_PRIORITY_ALERT_CHANNEL</code><em>SENT</em></div>
+            <div class="record-result"><span></span><b>前台保活守护运行中</b><time>本地评估 · 0ms 云延迟</time></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Privacy -->
+    <section class="section privacy-section" id="privacy">
+      <div class="wrap privacy-grid">
+        <div class="privacy-copy">
+          <p class="kicker">纯单机，生而私密</p>
+          <h2>你的自选与策略，<br>只属于你的手机。</h2>
+          <p>
+            没有账号体系，没有云端同步收集，也没有任何行为埋点。自选列表、持仓记录、提醒规则与交易日志全部保存在手机私有 SQLite 数据库中。
+          </p>
+          <div class="checks">
+            <div><b>数据纯本地存储</b><span>保存在 App 私有 SQLite (WAL 模式)</span></div>
+            <div><b>零外部业务服务器</b><span>客户端直连公开行情源，永不关服</span></div>
+            <div><b>标准 JSON 备份</b><span>随时一键导出与恢复，换机无忧</span></div>
+          </div>
+        </div>
+
+        <div class="privacy-visual">
+          <div class="device-box">
+            <span>你的 Android 手机</span>
+            <strong>直连行情 → 本地渲染 → 本地存储</strong>
+            <small>filesDir/dingpanxia_data/dingpanxia.sqlite</small>
+          </div>
+          <div class="blocked-cloud">☁ 零云端上传 · 无需账号</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Screenshots -->
+    <section class="section library-section" id="screenshots">
+      <div class="wrap split-heading">
+        <div>
+          <p class="kicker">真机实拍 · 深浅双色主题</p>
+          <h2>所见即所得。<br>每一屏都为实战打磨。</h2>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0.9rem;">
+          <p style="margin:0; color:var(--muted);">以下均为 Android 真机实时运行截图，支持深色与浅色双皮肤随心切换。点击右侧条目切换模块，点击屏幕可放大看细节。</p>
+          <div class="skin-toggle" role="group" aria-label="切换真机实拍皮肤">
+            <button class="active" type="button" data-skin="light">☀ 浅色皮肤</button>
+            <button type="button" data-skin="dark">☾ 深色皮肤</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap real-showcase">
+        <div class="phone-frame-light" id="showcasePhone" title="点击放大查看真机高清原图">
+          <img id="showcaseImg" src="./assets/light-home.webp" alt="盯盘匣真机截图" loading="lazy" />
+        </div>
+
+        <div class="callout-list">
+          <button class="callout-btn active" type="button" data-shot="home">
+            <strong><i>01</i>市场概览与宏观周期</strong>
+            <span>一屏看尽恐惧贪婪、BTC ETF 资金流、24h 爆仓、微策略 mNAV、BTC 周期与自选榜单。</span>
+          </button>
+          <button class="callout-btn" type="button" data-shot="market">
+            <strong><i>02</i>原生 Canvas K 线与合约指标</strong>
+            <span>费率、多空比、OI、CVD 同屏展示，BOLL/SMA/VOL 与提醒虚线清晰叠加，底部直达 AI 助手。</span>
+          </button>
+          <button class="callout-btn" type="button" data-shot="strategy">
+            <strong><i>03</i>策略回测与本地模拟托管</strong>
+            <span>支持跟单、雷达、回测与模拟托管，绘制实时权益曲线并按 K 线收盘自动模拟开平仓。</span>
+          </button>
+          <button class="callout-btn" type="button" data-shot="alerts">
+            <strong><i>04</i>7×24 本地提醒中心</strong>
+            <span>灵活配置即时报价、4h 收盘确认与放量突破规则，随时暂停或恢复，附完整触发历史。</span>
+          </button>
+          <button class="callout-btn" type="button" data-shot="news">
+            <strong><i>05</i>实时快讯与财经日历</strong>
+            <span>直连 PANews、链捕手等行业快讯与重要宏观日历，清爽无弹窗广告。</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="wrap workflow">
+        <div><b>01</b><strong>下载正式 APK</strong><span>核对 SHA-256 哈希，Android 8.0+ 全机型通吃</span></div>
+        <div><b>02</b><strong>添加自选与提醒</strong><span>无需登录，即刻开启实时盯盘、小组件与后台保活</span></div>
+        <div><b>03</b><strong>应用内自动升级</strong><span>新版本发布后自动提示，一键校验并无损覆盖安装</span></div>
+      </div>
+    </section>
+
+    <!-- Download CTA Card -->
+    <section class="download-section" id="download">
+      <div class="wrap download-card">
+        <div>
+          <p class="kicker">立即开始</p>
+          <h2>下一次关键行情，<br>从盯盘匣开始。</h2>
+          <p>
+            纯单机全原生 Android 应用，自动读取 <code class="mono">latest.json</code> 同步最新版本与更新日志，每次发版均附带 SHA-256 完整性校验。
+          </p>
+
+          <ul class="dl-changelog" id="dlChangelog"></ul>
+
+          <div class="sha-strip">
+            <code id="dlSha">SHA-256: 发布正式版后自动写入</code>
+            <button class="sha-copy" id="copyShaBtn" type="button">复制校验值</button>
+          </div>
+        </div>
+
+        <div class="download-actions">
+          <div class="mirror-pills" role="group" aria-label="下载线路选择">
+            <button class="active" type="button" data-mirror="direct">GitHub 官方直连</button>
+            <button type="button" data-mirror="ghproxy">国内加速镜像</button>
+          </div>
+
+          <a class="button button-white" href="#" id="mainDownloadBtn">下载 Android APK</a>
+
+          <div class="qr-row">
+            <div class="qr-box"><canvas id="dlQrCanvas" width="84" height="84" aria-label="APK 下载二维码"></canvas></div>
+            <div class="qr-info">
+              <strong>手机扫码直接下载</strong>
+              <span id="qrHint">二维码跟随上方下载线路实时更新，扫码即下正式版 APK</span>
+            </div>
+          </div>
+
+          <div class="download-meta mono" id="dlMeta">v0.47.0-native · Build 36 · Android 8.0+</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path fill="none" stroke="#43D9ED" stroke-width="2.2" stroke-linejoin="round" d="M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8" />
+              <path fill="none" stroke="#25CC91" stroke-width="2.2" stroke-linejoin="round" d="M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5" />
+            </svg>
+          </span>
+          <span>盯盘匣</span>
+        </a>
+        <p>一款纯单机、轻量、尊重隐私的 Android 全原生金融盯盘终端。</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <strong>产品</strong>
+          <a href="#features">核心能力</a>
+          <a href="#engine">本地提醒</a>
+          <a href="#screenshots">真机实拍</a>
+        </div>
+        <div>
+          <strong>发布</strong>
+          <a href="#download">下载最新版</a>
+          <a href="https://github.com/flydmonkey/dingpanxia-release/releases" target="_blank" rel="noopener noreferrer">历史版本</a>
+          <a href="./latest.json" target="_blank" rel="noopener noreferrer">latest.json</a>
+        </div>
+        <div>
+          <strong>说明</strong>
+          <a href="./privacy.html">隐私与权限说明</a>
+          <a href="#download">SHA-256 校验</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap copyright">
+      <span>© 2026 盯盘匣 Dingpanxia</span>
+      <span>行情数据直连公开接口，仅用于信息展示与本地提醒，不构成任何投资建议。</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="真机截图放大预览">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" alt="放大后的盯盘匣真机截图" />
+      <div class="lightbox-bar">
+        <span id="lightboxTitle"></span>
+        <button class="lightbox-close" id="lightboxClose" type="button">关闭 (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script src="./js/qrcode-lite.js"></script>
+  <script>
+    const SHOTS = {
+      market: {
+        title: "盯盘匣 · 原生 K 线",
+        caption: "BTC/USDT 永续 · 费率/多空比/OI/CVD · BOLL 指标与提醒虚线",
+        light: "./assets/light-market.webp",
+        dark: "./assets/dark-market.webp"
+      },
+      home: {
+        title: "盯盘匣 · 市场概览",
+        caption: "恐惧贪婪 · BTC ETF · 24h 爆仓 · BTC 周期与自选榜单",
+        light: "./assets/light-home.webp",
+        dark: "./assets/dark-home.webp"
+      },
+      strategy: {
+        title: "盯盘匣 · 策略托管",
+        caption: "模拟托管总权益曲线 · 布林突破自动开平仓与风控参数",
+        light: "./assets/light-strategy.webp",
+        dark: "./assets/dark-strategy.webp"
+      },
+      alerts: {
+        title: "盯盘匣 · 本地提醒中心",
+        caption: "支持即时报价、4h 收盘确认与 4h 放量 1.5x 突破监控",
+        light: "./assets/light-alerts.webp",
+        dark: "./assets/dark-alerts.webp"
+      },
+      news: {
+        title: "盯盘匣 · 快讯与日历",
+        caption: "PANews / 链捕手快讯流与宏观财经日历",
+        light: "./assets/light-news.webp",
+        dark: "./assets/dark-news.webp"
+      }
+    };
+
+    let currentSkin = "light";
+    let currentHeroShot = "market";
+    let currentSideShot = "home";
+    let currentShowcaseShot = "home";
+
+    const heroImg = document.getElementById("heroDemoImg");
+    const heroSideImg = document.getElementById("heroSideImg");
+    const showcaseImg = document.getElementById("showcaseImg");
+
+    function getShotSrc(key) {
+      return SHOTS[key][currentSkin];
+    }
+
+    function setHeroShot(key) {
+      if (!SHOTS[key]) return;
+      currentHeroShot = key;
+      currentSideShot = key === "home" ? "market" : "home";
+      heroImg.classList.add("is-changing");
+      setTimeout(() => {
+        heroImg.src = getShotSrc(currentHeroShot);
+        heroSideImg.src = getShotSrc(currentSideShot);
+        heroImg.classList.remove("is-changing");
+      }, 110);
+      document.querySelectorAll(".demo-tabs button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.shot === key);
+      });
+    }
+
+    function setShowcaseShot(key) {
+      if (!SHOTS[key]) return;
+      currentShowcaseShot = key;
+      showcaseImg.classList.add("is-changing");
+      setTimeout(() => {
+        showcaseImg.src = getShotSrc(key);
+        showcaseImg.classList.remove("is-changing");
+      }, 110);
+      document.querySelectorAll(".callout-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.shot === key);
+      });
+    }
+
+    function setSkin(skin) {
+      currentSkin = skin;
+      document.querySelectorAll(".skin-toggle button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.skin === skin);
+      });
+      heroImg.src = getShotSrc(currentHeroShot);
+      heroSideImg.src = getShotSrc(currentSideShot);
+      showcaseImg.src = getShotSrc(currentShowcaseShot);
+    }
+
+    document.querySelectorAll(".demo-tabs button").forEach((b) => {
+      b.addEventListener("click", () => setHeroShot(b.dataset.shot));
+    });
+    document.querySelectorAll(".callout-btn").forEach((b) => {
+      b.addEventListener("click", () => setShowcaseShot(b.dataset.shot));
+    });
+    document.querySelectorAll(".skin-toggle button").forEach((b) => {
+      b.addEventListener("click", () => setSkin(b.dataset.skin));
+    });
+    document.querySelectorAll(".mode-strip button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-strip button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+
+    function openLightbox(key) {
+      const s = SHOTS[key];
+      if (!s) return;
+      lightboxImg.src = getShotSrc(key);
+      lightboxTitle.textContent = `${s.title}（${currentSkin === "light" ? "浅色" : "深色"}）— ${s.caption}`;
+      lightbox.classList.add("open");
+    }
+    function closeLightbox() { lightbox.classList.remove("open"); }
+
+    document.getElementById("stageViewport").addEventListener("click", () => openLightbox(currentHeroShot));
+    document.getElementById("heroSidePhone").addEventListener("click", () => setHeroShot(currentSideShot));
+    document.getElementById("showcasePhone").addEventListener("click", () => openLightbox(currentShowcaseShot));
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    // Release manifest
+    const FALLBACK_RELEASE = {
+      versionCode: 36,
+      versionName: "0.47.0-native",
+      tag: "v0.47.0",
+      publishedAt: "2026-12-14",
+      sizeBytes: 13002342,
+      apkUrl: "https://github.com/flydmonkey/dingpanxia-release/releases/latest",
+      mirrorUrl: "",
+      sha256: "",
+      changelog: [
+        "100% Kotlin + Jetpack Compose 全原生架构，零 .so 动态库兼容全机型",
+        "原生 Canvas K 线支持费率/多空比/OI/CVD、BOLL 轨道与提醒价格虚线",
+        "内置策略回测、本地模拟托管与 7×24 收盘/放量突破提醒引擎"
+      ]
+    };
+
+    let currentRelease = FALLBACK_RELEASE;
+    let currentMirror = "direct";
+
+    function formatSize(bytes) {
+      return bytes ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "";
+    }
+
+    function resolveDownloadUrl(data, mirror) {
+      if (mirror === "ghproxy") {
+        if (data.mirrorUrl) return data.mirrorUrl;
+        if (data.apkUrl && data.apkUrl.startsWith("https://github.com/")) {
+          return "https://ghfast.top/" + data.apkUrl;
+        }
+      }
+      return data.apkUrl || "https://github.com/flydmonkey/dingpanxia-release/releases/latest";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function updateDownloadTarget() {
+      const url = resolveDownloadUrl(currentRelease, currentMirror);
+      document.getElementById("mainDownloadBtn").href = url;
+      try {
+        if (window.renderQRCode) {
+          window.renderQRCode(document.getElementById("dlQrCanvas"), url, 168);
+        }
+      } catch (_) {}
+    }
+
+    function renderRelease(data) {
+      currentRelease = data;
+      const sz = formatSize(data.sizeBytes);
+      const tag = data.tag || ("v" + data.versionName);
+      document.getElementById("navVer").textContent = tag;
+      document.getElementById("heroMetaNote").textContent =
+        `当前版本 v${data.versionName} (Build ${data.versionCode})${sz ? " · " + sz : ""} · 零 .so 兼容全机型`;
+      document.getElementById("mainDownloadBtn").textContent =
+        sz ? `下载 Android APK (${sz})` : "下载 Android APK";
+      document.getElementById("dlMeta").textContent =
+        `v${data.versionName} · Build ${data.versionCode} · Android 8.0+`;
+      document.getElementById("dlSha").textContent =
+        data.sha256 ? `SHA-256: ${data.sha256}` : "SHA-256: 下次发版后自动写入";
+
+      const clEl = document.getElementById("dlChangelog");
+      clEl.innerHTML = "";
+      const items = Array.isArray(data.changelog)
+        ? data.changelog
+        : String(data.changelog || "").split("\n").filter(Boolean);
+      items.slice(0, 4).forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        clEl.appendChild(li);
+      });
+
+      updateDownloadTarget();
+    }
+
+    fetch("./latest.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => { if (json && json.versionCode) renderRelease(json); })
+      .catch(() => {});
+    renderRelease(FALLBACK_RELEASE);
+
+    document.querySelectorAll(".mirror-pills button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mirror-pills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMirror = btn.dataset.mirror;
+        updateDownloadTarget();
+        showToast(currentMirror === "direct" ? "已切换为 GitHub 官方直连" : "已切换为国内加速镜像");
+      });
+    });
+
+    document.getElementById("copyShaBtn").addEventListener("click", () => {
+      const sha = currentRelease.sha256 || "";
+      if (!sha) {
+        showToast("正式版发布后将自动填充 SHA-256");
+        return;
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(sha).then(() => showToast("SHA-256 校验值已复制"));
+      } else {
+        showToast("SHA-256: " + sha.slice(0, 16) + "...");
+      }
+    });
+  </script>
+</body>
+</html>
