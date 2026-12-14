@@ -1,16 +1,15 @@
 {
-  "versionCode": 36,
-  "versionName": "0.47.0-native",
-  "tag": "v0.47.0",
-  "publishedAt": "2026-12-14T11:30:00Z",
-  "sizeBytes": 13002342,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.47.0/dingpanxia-android-v0.47.0-release.apk",
+  "versionCode": 37,
+  "versionName": "0.48.0-native",
+  "tag": "v0.48.0",
+  "publishedAt": "2026-12-14T03:53:36Z",
+  "sizeBytes": 2733474,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.48.0/dingpanxia-android-v0.48.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "",
+  "sha256": "5dd757b56eda6402f8b351803665a8898439a735de42d16213b717373e2cad40",
   "minVersionCode": 1,
   "changelog": [
-    "100% Kotlin + Jetpack Compose 全原生架构，零 .so 动态库兼容全机型",
-    "原生 Canvas K 线支持费率/多空比/OI/CVD、BOLL 轨道与提醒价格虚线",
-    "内置策略回测、本地模拟托管与 7x24 收盘/放量突破提醒引擎"
+    "fix(ci): avoid secrets reference in workflow step if conditions",
+    "feat: add in-app auto-update and public release sync (v0.48.0)"
   ]
 }
