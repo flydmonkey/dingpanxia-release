@@ -1,17 +1,15 @@
 {
-  "versionCode": 38,
-  "versionName": "0.48.1-native",
-  "tag": "v0.48.1",
-  "publishedAt": "2026-12-14T05:32:44Z",
-  "sizeBytes": 2733674,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.48.1/dingpanxia-android-v0.48.1-release.apk",
+  "versionCode": 40,
+  "versionName": "0.50.0-native",
+  "tag": "v0.50.0",
+  "publishedAt": "2026-12-14T10:00:44Z",
+  "sizeBytes": 3707329,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.50.0/dingpanxia-android-v0.50.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "e59281aa9cf3bb155c07772e75452bb4f974fa690e42bbcfac58e89ca8ade081",
+  "sha256": "e9607a052e2b3d9b6206aa546b18c0ea7b5db7119bf9d2722e1b7ce5937b5430",
   "minVersionCode": 1,
   "changelog": [
-    "chore(release): bump version to v0.48.1-native (Build 38)",
-    "chore: add retry logic to publish-release.sh GitHub API calls",
-    "fix(update): add multi-source manifest fallback and remove download callTimeout",
-    "chore: add local publish-release.sh script and ignore dist/"
+    "feat: release v0.50.0-native (X KOL monitor, AI/push integration & Build 40)",
+    "feat(news): open news links in Chrome Custom Tabs via WebBrowserHelper"
   ]
 }
