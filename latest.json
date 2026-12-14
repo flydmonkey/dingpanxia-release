@@ -1,15 +1,14 @@
 {
-  "versionCode": 40,
-  "versionName": "0.50.0-native",
-  "tag": "v0.50.0",
-  "publishedAt": "2026-12-14T10:00:44Z",
-  "sizeBytes": 3707329,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.50.0/dingpanxia-android-v0.50.0-release.apk",
+  "versionCode": 41,
+  "versionName": "0.50.1-native",
+  "tag": "v0.50.1",
+  "publishedAt": "2026-12-14T10:36:09Z",
+  "sizeBytes": 3720457,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.50.1/dingpanxia-android-v0.50.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "e9607a052e2b3d9b6206aa546b18c0ea7b5db7119bf9d2722e1b7ce5937b5430",
+  "sha256": "1546d7b54bc4b74a4ff45315f6cc3e6157e342f631471223aca82c22b991a512",
   "minVersionCode": 1,
   "changelog": [
-    "feat: release v0.50.0-native (X KOL monitor, AI/push integration & Build 40)",
-    "feat(news): open news links in Chrome Custom Tabs via WebBrowserHelper"
+    "feat: release v0.50.1-native (X KOL & news UI refinements, Build 41)"
   ]
 }
