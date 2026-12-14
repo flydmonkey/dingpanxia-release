@@ -1,14 +1,14 @@
 {
-  "versionCode": 41,
-  "versionName": "0.50.1-native",
-  "tag": "v0.50.1",
-  "publishedAt": "2026-12-14T10:36:09Z",
-  "sizeBytes": 3720457,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.50.1/dingpanxia-android-v0.50.1-release.apk",
+  "versionCode": 42,
+  "versionName": "0.50.2-native",
+  "tag": "v0.50.2",
+  "publishedAt": "2026-12-14T10:53:27Z",
+  "sizeBytes": 3721705,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.50.2/dingpanxia-android-v0.50.2-release.apk",
   "mirrorUrl": "",
-  "sha256": "1546d7b54bc4b74a4ff45315f6cc3e6157e342f631471223aca82c22b991a512",
+  "sha256": "467ce4540d36c9b96a8ba903319d17b8dddb5428a8056678ba6f8d7c7e2de8b1",
   "minVersionCode": 1,
   "changelog": [
-    "feat: release v0.50.1-native (X KOL & news UI refinements, Build 41)"
+    "fix: release v0.50.2-native (diagnostics, multi-exchange & Kline chart fixes, Build 42)"
   ]
 }
