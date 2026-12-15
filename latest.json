@@ -1,14 +1,15 @@
 {
-  "versionCode": 43,
-  "versionName": "0.51.0-native",
-  "tag": "v0.51.0",
-  "publishedAt": "2026-12-15T03:45:11Z",
-  "sizeBytes": 3719861,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.51.0/dingpanxia-android-v0.51.0-release.apk",
+  "versionCode": 44,
+  "versionName": "0.51.1-native",
+  "tag": "v0.51.1",
+  "publishedAt": "2026-12-15T06:56:46Z",
+  "sizeBytes": 2891145,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.51.1/dingpanxia-android-v0.51.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "4b104f0630f6eaf38adcc3f38412ed9cb4076b6d70d446f1f1d68fdbcd7ea639",
+  "sha256": "c69546dfa2bb46c935319b6097c73f9afb7e03ecf05c2cb45bdfd6eaf536ef47",
   "minVersionCode": 1,
   "changelog": [
-    "refactor: migrate package name to space.dingpanxia.android (v0.51.0, Build 43)"
+    "chore(release): bump version to v0.51.1-native (Build 44)",
+    "build: re-enable R8 optimization and upgrade R8 to 8.11.32 to fix VerifyError"
   ]
 }
