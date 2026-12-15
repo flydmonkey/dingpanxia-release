@@ -68,6 +68,11 @@
       border-bottom: 1px solid rgba(226, 232, 240, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 28px rgba(16, 24, 40, 0.06);
     }
 
     .nav-shell {
@@ -574,6 +579,90 @@
     .phone-frame-light img.is-changing { opacity: 0.2; }
 
     .callout-list { display: grid; gap: 0.75rem; }
+    .showcase-mobile-tabs {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.3rem;
+      background: #fff;
+      border: 1px solid #dce4ef;
+      border-radius: 999px;
+      margin: 0 auto;
+    }
+    .showcase-mobile-tabs button {
+      border: 0;
+      background: transparent;
+      color: #667085;
+      font: 700 0.76rem/1 var(--font);
+      padding: 0.45rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .showcase-mobile-tabs button.active { background: #e8f2ff; color: var(--blue); }
+
+    /* FAQ */
+    .faq-section { background: #fff; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      padding: 1.15rem 1.3rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .faq-item[open] {
+      background: #fff;
+      border-color: rgba(8, 102, 217, 0.35);
+      box-shadow: 0 12px 28px rgba(16, 24, 40, 0.06);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .dl-btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.55rem;
+    }
+    .button-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.9rem 0.95rem;
+      font-size: 0.82rem;
+    }
+    .button-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Subtle Scroll Reveal */
+    .reveal { opacity: 1; transform: none; transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.will-animate { opacity: 0; transform: translateY(18px); }
+    .reveal.is-visible { opacity: 1; transform: none; }
     .callout-btn {
       text-align: left;
       width: 100%;
@@ -792,7 +881,9 @@
       .hero { padding-top: 2.6rem; }
       .hero-grid, .engine-grid, .privacy-grid, .download-card, .footer-grid { grid-template-columns: 1fr; gap: 2.4rem; }
       .section-heading, .split-heading, .feature-wide, .capability-grid { grid-template-columns: 1fr; gap: 1.4rem; }
-      .real-showcase { grid-template-columns: 1fr; }
+      .real-showcase { grid-template-columns: 1fr; gap: 1.5rem; }
+      .showcase-mobile-tabs { display: inline-flex; }
+      .faq-grid { grid-template-columns: 1fr; }
       .phone-frame-light { width: min(18rem, 100%); margin: auto; }
       .workflow { grid-template-columns: 1fr; }
       .download-card { padding: 2.2rem 1.4rem; }
@@ -806,7 +897,8 @@
 
     @media (max-width: 640px) {
       .wrap { width: min(var(--page), calc(100% - 1.5rem)); }
-      .site-header .button-small { display: none; }
+      .site-header .ver-link { display: none; }
+      .site-header .button-small { padding: 0.48rem 0.85rem; font-size: 0.8rem; }
       .nav-shell { height: 4rem; gap: 1rem; }
       .hero h1 { font-size: clamp(2.15rem, 10vw, 2.85rem); }
       .hero-lead { font-size: 0.96rem; }
@@ -835,8 +927,8 @@
       .download-section { padding: 3rem 0 4rem; }
       .download-card { padding: 2rem 1.15rem; border-radius: 1.15rem; gap: 1.8rem; }
       .download-actions { padding: 1rem; }
-      .qr-row { padding: 0.6rem 0.7rem; gap: 0.7rem; }
-      .qr-box canvas { width: 72px; height: 72px; }
+      .dl-btn-row { grid-template-columns: 1fr; }
+      .qr-row { display: none; }
       .footer-links { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
     }
   </style>
@@ -859,10 +951,11 @@
         <a href="#engine">本地提醒</a>
         <a href="#privacy">隐私架构</a>
         <a href="#screenshots">真机实拍</a>
+        <a href="#faq">常见问题</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="ver-link mono" href="#download" id="navVer">v0.47.0</a>
+        <a class="ver-link mono" href="#download" id="navVer">v0.50.2</a>
         <a class="button button-small" href="#download">免费下载</a>
       </div>
     </div>
@@ -885,7 +978,7 @@
             <a class="button button-primary" href="#download">下载 Android APK <span>↓</span></a>
             <a class="button button-secondary" href="#screenshots">查看真机实拍</a>
           </div>
-          <p class="release-note mono" id="heroMetaNote">当前版本 v0.47.0-native (Build 36) · 12.4 MB · 零 .so 兼容全机型</p>
+          <p class="release-note mono" id="heroMetaNote">当前版本 v0.50.2-native (Build 42) · 3.5 MB · 零 .so 兼容全机型</p>
         </div>
 
         <div class="product-stage">
@@ -944,8 +1037,8 @@
               <h3>一个盯盘匣，覆盖核心资产</h3>
               <p>直连公开行情源，实时追踪加密现货/U 本位合约、A 股与港股、全球指数、外汇与美债收益率，同屏呈现恐惧贪婪、ETF 净流入、24h 爆仓与 BTC 周期。</p>
               <ul>
-                <li>毫秒级直连拉取</li>
-                <li>桌面小组件 + 悬浮条</li>
+                <li>多交易所 WS 直连 + 健康诊断</li>
+                <li>自选分组 · 小组件 · 悬浮条</li>
                 <li>支持深浅双色主题</li>
               </ul>
             </div>
@@ -958,16 +1051,16 @@
             </div>
           </article>
 
-          <article class="feature">
+          <article class="feature reveal">
             <span class="icon-tile green">∿</span>
-            <h3>零 WebView 原生 Canvas K 线</h3>
-            <p>100% Jetpack Compose 自研金融图表，丝滑拖拽与捏合缩放；同屏展示费率、多空比、OI 与 CVD，叠加 BOLL/SMA/VOL/MACD/RSI 及提醒价格虚线。</p>
+            <h3>零 WebView 原生 K 线与画线</h3>
+            <p>100% Jetpack Compose 自研图表，支持手绘画线、分享卡片与费率/多空比/OI/CVD 同屏展示，叠加 BOLL/SMA/VOL/MACD/RSI 及提醒价格虚线。</p>
           </article>
 
-          <article class="feature">
+          <article class="feature reveal">
             <span class="icon-tile violet">⚡</span>
-            <h3>策略回测、模拟托管与 AI 复盘</h3>
-            <p>内置历史回测、自动模拟托管权益曲线、仓位计算器与交易日志，无需承担实盘风险即可验证交易思路，并可按需调用自配 AI 辅助复盘。</p>
+            <h3>X KOL 监控、策略托管与 AI 复盘</h3>
+            <p>支持 X (Twitter) KOL 动态监控与 AI 解读推送，内置历史回测、本地模拟托管权益曲线、仓位计算器与账本导出，一站式完成看盘到复盘。</p>
           </article>
         </div>
       </div>
@@ -980,7 +1073,7 @@
           <p class="kicker">7×24 本地提醒引擎</p>
           <h2>设好关键点位。<br>剩下的交给本机。</h2>
           <p>
-            不止于简单价格上下穿，更支持 <code>1h / 4h / 1d</code> K 线收盘确认与放量倍数突破。由本机前台保活服务定时评估，触发即弹高优先级系统通知。
+            不止于简单价格上下穿，更支持 <code>1h / 4h / 1d</code> K 线收盘确认、放量倍数突破、组合与重复提醒及 TTS 语音播报。由本机前台保活服务定时评估，触发即弹高优先级系统通知。
           </p>
           <p class="ai-note">所有评估完全在你的手机本地完成，不依赖任何第三方云推送通道，覆盖安装升级后自动恢复守护。</p>
         </div>
@@ -1062,9 +1155,17 @@
         </div>
       </div>
 
-      <div class="wrap real-showcase">
+      <div class="wrap real-showcase reveal">
         <div class="phone-frame-light" id="showcasePhone" title="点击放大查看真机高清原图">
           <img id="showcaseImg" src="./assets/light-home.webp" alt="盯盘匣真机截图" loading="lazy" />
+        </div>
+
+        <div class="showcase-mobile-tabs" role="tablist" aria-label="移动端快捷切换真机界面">
+          <button class="active" type="button" data-shot="home">概览</button>
+          <button type="button" data-shot="market">K 线</button>
+          <button type="button" data-shot="strategy">策略</button>
+          <button type="button" data-shot="alerts">提醒</button>
+          <button type="button" data-shot="news">快讯</button>
         </div>
 
         <div class="callout-list">
@@ -1098,9 +1199,42 @@
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">常见问题</p>
+          <h2>安装与使用，<br>你想知道的都在这里。</h2>
+          <p>独立签名发行的纯单机 Android 应用，初次安装前可花 30 秒了解安全校验、数据迁移与后台保活机制。</p>
+        </div>
+
+        <div class="faq-grid reveal">
+          <details class="faq-item" open>
+            <summary>安装时系统提示“未知来源 / 风险应用”安全吗？</summary>
+            <p>因为盯盘匣未上架应用商店，Android 系统会对所有独立 APK 弹出常规风险提示。本页每次发版均附带官方 SHA-256 哈希值，应用内自动升级也会强制校验哈希与固定正式签名，确保安装包原封不动。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>不需要注册登录，换手机时自选和策略怎么迁移？</summary>
+            <p>所有自选、提醒规则、持仓与日志全部保存在手机私有 SQLite 数据库中。换机前在「设置 → 备份与缓存」一键导出标准 JSON 备份文件，在新手机导入即可无损恢复。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>如何保证锁屏后 7×24 价格与收盘提醒不被系统杀掉？</summary>
+            <p>在「设置 → 后台保活与通知」中开启前台保活服务，并按页面指引授予「通知权限」与「忽略电池优化」，国产系统建议顺手在多任务列表锁定盯盘匣，即可稳定长期守护。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>以后发布新版本怎么升级？会清空我的数据吗？</summary>
+            <p>不需要重装。新版本发布后，App 会自动通过多源清单（官方直连 + 国内镜像回退）提醒更新，点击「立即下载并升级」即可校验并覆盖安装，全部本地数据完整保留。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Download CTA Card -->
     <section class="download-section" id="download">
-      <div class="wrap download-card">
+      <div class="wrap download-card reveal">
         <div>
           <p class="kicker">立即开始</p>
           <h2>下一次关键行情，<br>从盯盘匣开始。</h2>
@@ -1122,7 +1256,10 @@
             <button type="button" data-mirror="ghproxy">国内加速镜像</button>
           </div>
 
-          <a class="button button-white" href="#" id="mainDownloadBtn">下载 Android APK</a>
+          <div class="dl-btn-row">
+            <a class="button button-white" href="#" id="mainDownloadBtn">下载 Android APK</a>
+            <button class="button button-ghost-light" id="copyLinkBtn" type="button" title="复制当前线路下载地址">复制链接</button>
+          </div>
 
           <div class="qr-row">
             <div class="qr-box"><canvas id="dlQrCanvas" width="84" height="84" aria-label="APK 下载二维码"></canvas></div>
@@ -1132,7 +1269,7 @@
             </div>
           </div>
 
-          <div class="download-meta mono" id="dlMeta">v0.47.0-native · Build 36 · Android 8.0+</div>
+          <div class="download-meta mono" id="dlMeta">v0.50.2-native · Build 42 · Android 8.0+</div>
         </div>
       </div>
     </section>
@@ -1264,7 +1401,7 @@
         showcaseImg.src = getShotSrc(key);
         showcaseImg.classList.remove("is-changing");
       }, 110);
-      document.querySelectorAll(".callout-btn").forEach((b) => {
+      document.querySelectorAll(".callout-btn, .showcase-mobile-tabs button").forEach((b) => {
         b.classList.toggle("active", b.dataset.shot === key);
       });
     }
@@ -1282,7 +1419,7 @@
     document.querySelectorAll(".demo-tabs button").forEach((b) => {
       b.addEventListener("click", () => setHeroShot(b.dataset.shot));
     });
-    document.querySelectorAll(".callout-btn").forEach((b) => {
+    document.querySelectorAll(".callout-btn, .showcase-mobile-tabs button").forEach((b) => {
       b.addEventListener("click", () => setShowcaseShot(b.dataset.shot));
     });
     document.querySelectorAll(".skin-toggle button").forEach((b) => {
@@ -1318,18 +1455,18 @@
 
     // Release manifest
     const FALLBACK_RELEASE = {
-      versionCode: 36,
-      versionName: "0.47.0-native",
-      tag: "v0.47.0",
+      versionCode: 42,
+      versionName: "0.50.2-native",
+      tag: "v0.50.2",
       publishedAt: "2026-12-14",
-      sizeBytes: 13002342,
+      sizeBytes: 3721705,
       apkUrl: "https://github.com/flydmonkey/dingpanxia-release/releases/latest",
       mirrorUrl: "",
       sha256: "",
       changelog: [
-        "100% Kotlin + Jetpack Compose 全原生架构，零 .so 动态库兼容全机型",
-        "原生 Canvas K 线支持费率/多空比/OI/CVD、BOLL 轨道与提醒价格虚线",
-        "内置策略回测、本地模拟托管与 7×24 收盘/放量突破提醒引擎"
+        "新增 X (Twitter) KOL 动态实时监控、AI 解读与推送集成",
+        "支持多交易所 WebSocket 实时行情、数据源健康诊断与 K 线手绘画线",
+        "支持组合/重复提醒、TTS 语音播报与 Chrome Custom Tabs 快讯阅读"
       ]
     };
 
@@ -1424,6 +1561,36 @@
         showToast("SHA-256: " + sha.slice(0, 16) + "...");
       }
     });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const url = resolveDownloadUrl(currentRelease, currentMirror);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast("下载地址已复制"));
+      } else {
+        showToast("下载地址：" + url);
+      }
+    });
+
+    // Header scroll elevation
+    const siteHeader = document.querySelector(".site-header");
+    window.addEventListener("scroll", () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    }, { passive: true });
+
+    // Subtle scroll reveal
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach((el) => el.classList.add("will-animate"));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    }
   </script>
 </body>
 </html>
