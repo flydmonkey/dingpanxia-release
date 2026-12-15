@@ -1,14 +1,14 @@
 {
-  "versionCode": 42,
-  "versionName": "0.50.2-native",
-  "tag": "v0.50.2",
-  "publishedAt": "2026-12-14T10:53:27Z",
-  "sizeBytes": 3721705,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.50.2/dingpanxia-android-v0.50.2-release.apk",
+  "versionCode": 43,
+  "versionName": "0.51.0-native",
+  "tag": "v0.51.0",
+  "publishedAt": "2026-12-15T03:45:11Z",
+  "sizeBytes": 3719861,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.51.0/dingpanxia-android-v0.51.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "467ce4540d36c9b96a8ba903319d17b8dddb5428a8056678ba6f8d7c7e2de8b1",
+  "sha256": "4b104f0630f6eaf38adcc3f38412ed9cb4076b6d70d446f1f1d68fdbcd7ea639",
   "minVersionCode": 1,
   "changelog": [
-    "fix: release v0.50.2-native (diagnostics, multi-exchange & Kline chart fixes, Build 42)"
+    "refactor: migrate package name to space.dingpanxia.android (v0.51.0, Build 43)"
   ]
 }
