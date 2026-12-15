@@ -11,7 +11,8 @@
   <meta property="og:url" content="https://flydmonkey.github.io/dingpanxia-release/" />
   <meta property="og:image" content="https://flydmonkey.github.io/dingpanxia-release/assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080F16'/%3E%3Cpath fill='none' stroke='%2343D9ED' stroke-width='2.1' stroke-linejoin='round' d='M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8'/%3E%3Cpath fill='none' stroke='%2325CC91' stroke-width='2.1' stroke-linejoin='round' d='M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
   <style>
     :root {
       --blue: #0866d9;
@@ -97,10 +98,16 @@
       width: 2.05rem;
       height: 2.05rem;
       border-radius: 0.58rem;
-      background: #080f16;
-      display: grid;
-      place-items: center;
+      background: #0b0e11;
+      overflow: hidden;
+      display: block;
+      flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(8, 15, 22, 0.16);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .nav { display: flex; gap: 2rem; }
@@ -938,10 +945,7 @@
     <div class="wrap nav-shell">
       <a class="brand" href="#">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24">
-            <path fill="none" stroke="#43D9ED" stroke-width="2.2" stroke-linejoin="round" d="M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8" />
-            <path fill="none" stroke="#25CC91" stroke-width="2.2" stroke-linejoin="round" d="M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5" />
-          </svg>
+          <img src="./assets/icon.png" alt="" width="33" height="33" />
         </span>
         <span>盯盘匣</span>
       </a>
@@ -1280,10 +1284,7 @@
       <div>
         <a class="brand footer-brand" href="#">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24">
-              <path fill="none" stroke="#43D9ED" stroke-width="2.2" stroke-linejoin="round" d="M15.1,5.8 H7.2 A2.7,2.7 0 0 0 4.5,8.5 V15.6 A2.7,2.7 0 0 0 7.2,18.3 H14.9 A2.7,2.7 0 0 0 17.6,15.6 V9.8" />
-              <path fill="none" stroke="#25CC91" stroke-width="2.2" stroke-linejoin="round" d="M4.5,14.6 L10.2,10.4 L13.2,12.3 L18.1,5.8 H20.5" />
-            </svg>
+            <img src="./assets/icon.png" alt="" width="33" height="33" />
           </span>
           <span>盯盘匣</span>
         </a>
