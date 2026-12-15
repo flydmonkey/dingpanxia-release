@@ -1,15 +1,14 @@
 {
-  "versionCode": 45,
-  "versionName": "0.52.0-native",
-  "tag": "v0.52.0",
-  "publishedAt": "2026-12-15T08:23:57Z",
-  "sizeBytes": 2910585,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.52.0/dingpanxia-android-v0.52.0-release.apk",
+  "versionCode": 46,
+  "versionName": "0.52.1-native",
+  "tag": "v0.52.1",
+  "publishedAt": "2026-12-15T09:00:39Z",
+  "sizeBytes": 2923681,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.52.1/dingpanxia-android-v0.52.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "cc90b5fe63a4935234b78befa184e7035c65f7ff6120e80d476edaca9b4abda9",
+  "sha256": "f373ae16295df2b298e1ba723d53f57400e29d09350c7ea7e28b15c1b2aad4da",
   "minVersionCode": 1,
   "changelog": [
-    "chore(release): bump version to v0.52.0-native (Build 45)",
-    "feat(home): add Top 20 market cap board and Fed rate history/yield improvements"
+    "feat: release v0.52.1-native (macro/Fed rate improvements & updated README, Build 46)"
   ]
 }
