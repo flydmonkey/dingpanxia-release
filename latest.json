@@ -1,14 +1,21 @@
 {
-  "versionCode": 46,
-  "versionName": "0.52.1-native",
-  "tag": "v0.52.1",
-  "publishedAt": "2026-12-15T09:00:39Z",
-  "sizeBytes": 2923681,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.52.1/dingpanxia-android-v0.52.1-release.apk",
+  "versionCode": 47,
+  "versionName": "0.53.0-native",
+  "tag": "v0.53.0",
+  "publishedAt": "2026-12-16T06:37:10Z",
+  "sizeBytes": 3148397,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.53.0/dingpanxia-android-v0.53.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "f373ae16295df2b298e1ba723d53f57400e29d09350c7ea7e28b15c1b2aad4da",
+  "sha256": "9617ad4be808bee0c2ce721d71145adeb32356471351608d6a907ac6d86852f3",
   "minVersionCode": 1,
   "changelog": [
-    "feat: release v0.52.1-native (macro/Fed rate improvements & updated README, Build 46)"
+    "chore(release): 升级版本至 v0.53.0-native (Build 47)",
+    "fix: 修复美联储利率下高收益债利差(FRED BAMLH0A0HYM2)因4.5s超时与缓存锁死导致无数据",
+    "feat: 升级 4x2 自选小组件为负一屏同款走势折线 + 实心涨跌胶囊卡片",
+    "feat: 策略页迁移资产链上/DEX/热力图，补齐横屏全屏能力、DEX 收藏提醒与 4x2 小组件配置页",
+    "feat: 落地 P0-P2 全套功能、A/港股分时五档、DEX 链上币、AI 定时简报与工程整理",
+    "feat(prototype): upgrade to real interactive HTML5/Canvas clickable prototype",
+    "docs(prototype): add 22-screen high-fidelity prototype gallery and clickable HTML prototype",
+    "docs: add cross-platform Product Requirements Document (docs/PRD.md)"
   ]
 }
