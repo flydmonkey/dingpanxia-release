@@ -1,16 +1,18 @@
 {
-  "versionCode": 48,
-  "versionName": "0.53.1-native",
-  "tag": "v0.53.1",
-  "publishedAt": "2026-12-16T09:15:10Z",
-  "sizeBytes": 3183973,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.53.1/dingpanxia-android-v0.53.1-release.apk",
+  "versionCode": 49,
+  "versionName": "0.54.0-native",
+  "tag": "v0.54.0",
+  "publishedAt": "2026-12-16T12:14:47Z",
+  "sizeBytes": 3236209,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.54.0/dingpanxia-android-v0.54.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "24ba30e66139e97e7c09575fce27da6abb123f06f9b479dfad4bf043eb1db3cc",
+  "sha256": "8aee53dee7afe6f52de81fad0ffbc74be49b4471319c9f88dca00ef3bfa8fd8b",
   "minVersionCode": 1,
   "changelog": [
-    "chore(release): 升级版本至 v0.53.1-native (Build 48)",
-    "feat: 优化新闻下推特与真相界面（隔离缓存、AI速评、头像与引用卡片、管理弹窗重构及大图预览）",
-    "fix: 修复 Android 11+ 语音播报(TTS)不可用并增加试听状态反馈与系统TTS设置入口"
+    "提醒中心：新增组合级风险提醒（总盈亏比例/金额、组合 24h 涨跌、单一持仓集中度）；每条提醒规则可一键「历史回测」，用最近 1000 根 K 线回放触发次数、触发后 4/24/72 根平均与中位涨跌及顺向占比",
+    "跨资产相关性矩阵：策略页热力图新增 BTC/ETH/美股/黄金/美元/美债等相关性与轮动矩阵",
+    "数据修复：首选 OKX 时 K 线超过 300 根自动翻页（BTC 减半周期日/周线不再被截断）；美债财政部备用源年初样本不足时补拉上一年",
+    "体验与性能：桌面长按快捷方式（提醒中心/AI 助手/快讯 + 最近品种）与预测式返回手势；多交易所实时推送合并、界面轮询仅前台执行；真机采集的 Baseline Profile，首次启动即预编译主要页面",
+    "工程：SQLite 有序迁移与降级保护；行情页与全局状态拆分为独立区块/状态域；新增 Compose UI 测试，单测增至 177 个"
   ]
 }
