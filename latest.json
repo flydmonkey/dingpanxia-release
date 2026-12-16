@@ -1,21 +1,16 @@
 {
-  "versionCode": 47,
-  "versionName": "0.53.0-native",
-  "tag": "v0.53.0",
-  "publishedAt": "2026-12-16T06:37:10Z",
-  "sizeBytes": 3148397,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.53.0/dingpanxia-android-v0.53.0-release.apk",
+  "versionCode": 48,
+  "versionName": "0.53.1-native",
+  "tag": "v0.53.1",
+  "publishedAt": "2026-12-16T09:15:10Z",
+  "sizeBytes": 3183973,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.53.1/dingpanxia-android-v0.53.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "9617ad4be808bee0c2ce721d71145adeb32356471351608d6a907ac6d86852f3",
+  "sha256": "24ba30e66139e97e7c09575fce27da6abb123f06f9b479dfad4bf043eb1db3cc",
   "minVersionCode": 1,
   "changelog": [
-    "chore(release): 升级版本至 v0.53.0-native (Build 47)",
-    "fix: 修复美联储利率下高收益债利差(FRED BAMLH0A0HYM2)因4.5s超时与缓存锁死导致无数据",
-    "feat: 升级 4x2 自选小组件为负一屏同款走势折线 + 实心涨跌胶囊卡片",
-    "feat: 策略页迁移资产链上/DEX/热力图，补齐横屏全屏能力、DEX 收藏提醒与 4x2 小组件配置页",
-    "feat: 落地 P0-P2 全套功能、A/港股分时五档、DEX 链上币、AI 定时简报与工程整理",
-    "feat(prototype): upgrade to real interactive HTML5/Canvas clickable prototype",
-    "docs(prototype): add 22-screen high-fidelity prototype gallery and clickable HTML prototype",
-    "docs: add cross-platform Product Requirements Document (docs/PRD.md)"
+    "chore(release): 升级版本至 v0.53.1-native (Build 48)",
+    "feat: 优化新闻下推特与真相界面（隔离缓存、AI速评、头像与引用卡片、管理弹窗重构及大图预览）",
+    "fix: 修复 Android 11+ 语音播报(TTS)不可用并增加试听状态反馈与系统TTS设置入口"
   ]
 }
