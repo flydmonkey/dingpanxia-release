@@ -1,21 +1,17 @@
 {
-  "versionCode": 51,
-  "versionName": "0.56.0-native",
-  "tag": "v0.56.0",
-  "publishedAt": "2026-12-23T11:10:27Z",
-  "sizeBytes": 3735885,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.56.0/dingpanxia-android-v0.56.0-release.apk",
+  "versionCode": 52,
+  "versionName": "0.56.1-native",
+  "tag": "v0.56.1",
+  "publishedAt": "2026-12-24T03:42:40Z",
+  "sizeBytes": 3781617,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.56.1/dingpanxia-android-v0.56.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "c4f98195ef6b7a9733f94b8cda8b076279d8cd4dfec3530ce32cd93d52aa0462",
+  "sha256": "3cdddfbd8887f264b6ffc6b8e6748062705d916625b3658a4acbe9083498a954",
   "minVersionCode": 1,
   "changelog": [
-    "新增「美股财报」独立卡片视图：支持盘前/盘后报价、历史财报次日波动统计、营收柱状图与业绩出炉推送",
-    "新增只读 API 合约真仓与强平距离风控（币安/OKX/Bybit），新增强平距离预警并修复首页空单实时盈亏计算",
-    "账本重构为「持仓 / 盈亏日历 / 复盘」三段视图，新增 365 天「总资产每日净值曲线」（现货+合约权益+链上、vs BTC 与打卡补录）",
-    "新增历史 K 线盲测复盘训练（Bar Replay × 模拟盘打通）与加密货币历年 K 线走势叠加（年初/锚定/形态对齐）",
-    "新增交易纪律系统（品种 Playbook、开仓自检、日内风控冷静期与 #标签/时段归因）及期现/跨所资金费套利回本测算",
-    "仓位计算器升级为 3 页签（以损定仓 / 补仓摊平 / 200MA 估值定投回测）；首页新增跨市场风险偏好与 DeFiLlama 跨链资金/收入榜",
-    "AI 盘面助手新增多模态 K 线「附图识图」；提醒新增跨品种联动、爆仓激增共振过滤与「提醒规则模板库」一键批量套用",
-    "新增首页一键中文语音听盘与 2×2 迷你走势图桌面小组件；真机重采 Baseline Profile，冷启动提速 21%（178.9 ms），全包零 .so"
+    "新增美国信用利差专题（HY / IG / CCC）：从「美联储利率 → 高收益债利差」或「跨市场风险偏好」直达，按需拉取 FRED 近 5 年日频 OAS，提供 1W/1M bp 变化、5 年历史分位、HY−IG / CCC−HY 梯度与原生 Canvas 交互曲线（1Y/3Y/5Y 及 HY+IG 对比）",
+    "新增 4 态信用传导扩散标注（未见扩散 / 尾部承压·未扩散 / 高收益扩散 / 已向投资级扩散）与盘中债券 ETF 代理（新浪 HYG/IEF、HYG/LQD 实时比值与日差，点击直达 K 线并补齐美股预设）",
+    "新增信用利差后台低频预警推送（HY ≥ 4.0%、周走阔 ≥ +40 bp 或 IG ≥ 1.5% 扩散自动提醒并同步外部推送，内置弹窗开关、同日去重与升级即时提醒）",
+    "修复 FRED CSV 请求头导致的偶发拉取失败（美联储详情页高收益债利差与净流动性同步受益），单测增至 90 文件 / 625 用例，全包零 .so"
   ]
 }
