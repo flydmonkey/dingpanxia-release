@@ -1,17 +1,18 @@
 {
-  "versionCode": 52,
-  "versionName": "0.56.1-native",
-  "tag": "v0.56.1",
-  "publishedAt": "2026-12-24T03:42:40Z",
-  "sizeBytes": 3781617,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.56.1/dingpanxia-android-v0.56.1-release.apk",
+  "versionCode": 53,
+  "versionName": "0.57.0-native",
+  "tag": "v0.57.0",
+  "publishedAt": "2026-12-24T08:55:58Z",
+  "sizeBytes": 3850121,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.57.0/dingpanxia-android-v0.57.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "3cdddfbd8887f264b6ffc6b8e6748062705d916625b3658a4acbe9083498a954",
+  "sha256": "b27316d222f1a6eaf85635f96cae01207fd25eacb51fdfc975c95d808c7d527d",
   "minVersionCode": 1,
   "changelog": [
-    "新增美国信用利差专题（HY / IG / CCC）：从「美联储利率 → 高收益债利差」或「跨市场风险偏好」直达，按需拉取 FRED 近 5 年日频 OAS，提供 1W/1M bp 变化、5 年历史分位、HY−IG / CCC−HY 梯度与原生 Canvas 交互曲线（1Y/3Y/5Y 及 HY+IG 对比）",
-    "新增 4 态信用传导扩散标注（未见扩散 / 尾部承压·未扩散 / 高收益扩散 / 已向投资级扩散）与盘中债券 ETF 代理（新浪 HYG/IEF、HYG/LQD 实时比值与日差，点击直达 K 线并补齐美股预设）",
-    "新增信用利差后台低频预警推送（HY ≥ 4.0%、周走阔 ≥ +40 bp 或 IG ≥ 1.5% 扩散自动提醒并同步外部推送，内置弹窗开关、同日去重与升级即时提醒）",
-    "修复 FRED CSV 请求头导致的偶发拉取失败（美联储详情页高收益债利差与净流动性同步受益），单测增至 90 文件 / 625 用例，全包零 .so"
+    "新增「宏观 5 维共振体检」（聚合流动性、信用周期、美债曲线与实际利率、跨市场风险与情绪、加密周期与 ETF 资金，输出 0–100 共振得分与 4 态配置建议并自动注入每日 AI 简报），跨市场面板同批扩展美股广度（RSP−SPY / IWM−QQQ）与日元套息雷达（USD/JPY），期权到期日历新增 Black-76 25D 偏度与交割年化基差",
+    "新增「后台风控守卫」（默认关闭，开启后在真实模式 + 只读合约 API 下实时监控日内亏损/连亏红线、冷静期开新仓警示及单笔强平距离/浮亏超限/浮亏加仓/持仓超时，同品种 2 分钟分批平仓自动聚类防误判，遵循隐藏金额与免打扰）",
+    "新增平仓后通知栏一键打标（直接点击 #按计划 / #扛单 / #FOMO追高 等 3 个快捷标签写回本地账本）与账本「按提醒来源」自动归因（匹配平仓前 24h 内同品种最近有效提醒，对比自主交易胜率与盈亏）",
+    "新增「全部监控总控台」（提醒中心与设置页一屏查看并管理各类生效监控）、WebDAV 自动备份云端拉取一键恢复，数据源并发连通性诊断由 9 项扩充至 15 项（新增 FRED / Deribit / DeFiLlama / CoinMetrics / Polymarket / Yahoo CME）",
+    "优化冷启动与图表渲染性能（LocalDatabase 读写锁与异步开库、ProxyNetwork 按需懒加载、MainScreen 按 Tab 隔离状态重组、K 线重计算移至后台线程），单测增至 93 文件 / 641 用例，全包零 .so"
   ]
 }
