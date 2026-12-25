@@ -1,18 +1,17 @@
 {
-  "versionCode": 53,
-  "versionName": "0.57.0-native",
-  "tag": "v0.57.0",
-  "publishedAt": "2026-12-24T08:55:58Z",
-  "sizeBytes": 3850121,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.57.0/dingpanxia-android-v0.57.0-release.apk",
+  "versionCode": 54,
+  "versionName": "0.57.1-native",
+  "tag": "v0.57.1",
+  "publishedAt": "2026-12-25T02:50:22Z",
+  "sizeBytes": 3851213,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.57.1/dingpanxia-android-v0.57.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "b27316d222f1a6eaf85635f96cae01207fd25eacb51fdfc975c95d808c7d527d",
+  "sha256": "e1731337196c601710e01390d6992487ed4fac6ce857c31c62605fe7369f2189",
   "minVersionCode": 1,
   "changelog": [
-    "新增「宏观 5 维共振体检」（聚合流动性、信用周期、美债曲线与实际利率、跨市场风险与情绪、加密周期与 ETF 资金，输出 0–100 共振得分与 4 态配置建议并自动注入每日 AI 简报），跨市场面板同批扩展美股广度（RSP−SPY / IWM−QQQ）与日元套息雷达（USD/JPY），期权到期日历新增 Black-76 25D 偏度与交割年化基差",
-    "新增「后台风控守卫」（默认关闭，开启后在真实模式 + 只读合约 API 下实时监控日内亏损/连亏红线、冷静期开新仓警示及单笔强平距离/浮亏超限/浮亏加仓/持仓超时，同品种 2 分钟分批平仓自动聚类防误判，遵循隐藏金额与免打扰）",
-    "新增平仓后通知栏一键打标（直接点击 #按计划 / #扛单 / #FOMO追高 等 3 个快捷标签写回本地账本）与账本「按提醒来源」自动归因（匹配平仓前 24h 内同品种最近有效提醒，对比自主交易胜率与盈亏）",
-    "新增「全部监控总控台」（提醒中心与设置页一屏查看并管理各类生效监控）、WebDAV 自动备份云端拉取一键恢复，数据源并发连通性诊断由 9 项扩充至 15 项（新增 FRED / Deribit / DeFiLlama / CoinMetrics / Polymarket / Yahoo CME）",
-    "优化冷启动与图表渲染性能（LocalDatabase 读写锁与异步开库、ProxyNetwork 按需懒加载、MainScreen 按 Tab 隔离状态重组、K 线重计算移至后台线程），单测增至 93 文件 / 641 用例，全包零 .so"
+    "修复升级弹窗文案较长时升级按钮被顶出屏幕的问题",
+    "新增宏观 5 维共振体检、美股广度/日元套息雷达、期权 25D 偏度与基差",
+    "新增后台风控守卫、平仓通知栏一键打标与账本提醒来源归因",
+    "新增全部监控总控台、WebDAV 云端恢复、15 源诊断及冷启动渲染优化"
   ]
 }
