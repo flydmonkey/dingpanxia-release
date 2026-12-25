@@ -1,17 +1,18 @@
 {
-  "versionCode": 54,
-  "versionName": "0.57.1-native",
-  "tag": "v0.57.1",
-  "publishedAt": "2026-12-25T02:50:22Z",
-  "sizeBytes": 3851213,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.57.1/dingpanxia-android-v0.57.1-release.apk",
+  "versionCode": 55,
+  "versionName": "0.58.0-native",
+  "tag": "v0.58.0",
+  "publishedAt": "2026-12-25T07:11:08Z",
+  "sizeBytes": 3922481,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.58.0/dingpanxia-android-v0.58.0-release.apk",
   "mirrorUrl": "",
-  "sha256": "e1731337196c601710e01390d6992487ed4fac6ce857c31c62605fe7369f2189",
+  "sha256": "bf6bdf18387192b79f7e8fdb147007b166110115aa1fc4eee02bcf4124876ba7",
   "minVersionCode": 1,
   "changelog": [
-    "修复升级弹窗文案较长时升级按钮被顶出屏幕的问题",
-    "新增宏观 5 维共振体检、美股广度/日元套息雷达、期权 25D 偏度与基差",
-    "新增后台风控守卫、平仓通知栏一键打标与账本提醒来源归因",
-    "新增全部监控总控台、WebDAV 云端恢复、15 源诊断及冷启动渲染优化"
+    "新增 Deribit 期权 Gamma 墙（GEX）：BTC/ETH K 线支持叠加 Call 墙、Put 墙与 Zero Gamma 翻转位，期权弹窗支持「已跌破/已突破」动态标识与「含今日/剔除今日到期」切换",
+    "新增宏观数据公布瞬间速报：预约日历事件在公布窗口内自动短频抓取实际值，结合偏离度知识库与 BTC/黄金/纳指瞬时涨跌幅推送通知与外推",
+    "升级桌面风控悬浮胶囊：支持自选 1-4 品种、合约真仓浮盈与强平距离风控模式、拖动贴边自动收起为半透明细条",
+    "新增提醒中心「AI 一句话建提醒」：支持远程 AI 与离线本地语义解析复杂组合/爆仓共振规则及闹钟联动",
+    "新增账本月度/周度复盘战报长图：纯原生 Canvas 导出盈亏曲线、热力日历/7日柱状图、资金费成本与 #标签 纪律亮点（支持隐藏金额脱敏）"
   ]
 }
