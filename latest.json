@@ -1,18 +1,15 @@
 {
-  "versionCode": 55,
-  "versionName": "0.58.0-native",
-  "tag": "v0.58.0",
-  "publishedAt": "2026-12-25T07:11:08Z",
-  "sizeBytes": 3922481,
-  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.58.0/dingpanxia-android-v0.58.0-release.apk",
+  "versionCode": 56,
+  "versionName": "0.58.1-native",
+  "tag": "v0.58.1",
+  "publishedAt": "2026-12-25T20:22:12Z",
+  "sizeBytes": 3923701,
+  "apkUrl": "https://github.com/flydmonkey/dingpanxia-release/releases/download/v0.58.1/dingpanxia-android-v0.58.1-release.apk",
   "mirrorUrl": "",
-  "sha256": "bf6bdf18387192b79f7e8fdb147007b166110115aa1fc4eee02bcf4124876ba7",
+  "sha256": "858353b5f70a128967ac0ee5d8f0c0cde1cd778dcb15706357e92b3b29f47750",
   "minVersionCode": 1,
   "changelog": [
-    "新增 Deribit 期权 Gamma 墙（GEX）：BTC/ETH K 线支持叠加 Call 墙、Put 墙与 Zero Gamma 翻转位，期权弹窗支持「已跌破/已突破」动态标识与「含今日/剔除今日到期」切换",
-    "新增宏观数据公布瞬间速报：预约日历事件在公布窗口内自动短频抓取实际值，结合偏离度知识库与 BTC/黄金/纳指瞬时涨跌幅推送通知与外推",
-    "升级桌面风控悬浮胶囊：支持自选 1-4 品种、合约真仓浮盈与强平距离风控模式、拖动贴边自动收起为半透明细条",
-    "新增提醒中心「AI 一句话建提醒」：支持远程 AI 与离线本地语义解析复杂组合/爆仓共振规则及闹钟联动",
-    "新增账本月度/周度复盘战报长图：纯原生 Canvas 导出盈亏曲线、热力日历/7日柱状图、资金费成本与 #标签 纪律亮点（支持隐藏金额脱敏）"
+    "移除已下线的 TwitterAPI.io 推特数据源，X (Twitter) KOL 监控保留 X 官方 API v2 与通用 RSS / Atom 双通道（内置免费 Truth Social 公开流不受影响）",
+    "旧版 TwitterAPI.io 配置自动平滑迁移至 X 官方 API v2 并清空失效 Key 与域名，完整保留轮询间隔、夜间降频、AI 翻译与推送等偏好设置"
   ]
 }
